@@ -1,0 +1,7 @@
+<view class="fail-page">
+  <view class="fail-icon">😢</view>
+  <view class="fail-title">扫描失败</view>
+  <view class="fail-desc">可能原因：\n· 文件格式不支持或文件损坏\n· 合同文本过短或无法识别\n· 网络异常导致扫描中断</view>
+  <button class="btn-primary" bindtap="retry">重新上传</button>
+  <view class="fail-home" bindtap="goHome">返回首页</view>
+</view>

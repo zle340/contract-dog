@@ -1,0 +1,25 @@
+.scanning-page { padding: 160rpx 40rpx 0; text-align: center; }
+.scan-anim .ring {
+  width: 220rpx; height: 220rpx; border-radius: 50%; margin: 0 auto 48rpx;
+  background: conic-gradient(var(--accent) 0deg, var(--border-light) 0deg);
+  display: flex; align-items: center; justify-content: center;
+}
+.scan-anim .ring--error {
+  background: conic-gradient(var(--risk-high) 0deg, var(--risk-high-bg) 0deg);
+}
+.scan-anim .ring-inner {
+  width: 180rpx; height: 180rpx; border-radius: 50%;
+  background: var(--surface); display: flex; align-items: center; justify-content: center;
+}
+.scan-anim .percent { font-size: 44rpx; font-weight: 700; color: var(--accent); }
+.scan-anim .error-icon { font-size: 56rpx; color: var(--risk-high); }
+.scan-anim .status { display: block; font-size: 30rpx; color: var(--fg); margin-bottom: 28rpx; }
+.progress-bar {
+  width: 100%; height: 8rpx; background: var(--border-light); border-radius: 4rpx; overflow: hidden;
+}
+.progress-bar .fill {
+  height: 8rpx; background: var(--accent); border-radius: 4rpx; transition: width 0.4s ease;
+}
+.progress-bar .fill--error { background: var(--risk-high); }
+.scan-tips { margin-top: 88rpx; display: flex; flex-direction: column; gap: 20rpx; }
+.scan-tips .tip { font-size: 24rpx; color: var(--muted); }

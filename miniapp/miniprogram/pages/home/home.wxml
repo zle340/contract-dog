@@ -1,0 +1,40 @@
+<view class="home-logo">
+  <view class="icon-wrap">🐕</view>
+  <view class="logo-title">合同狗</view>
+  <view class="tagline">租房合同风险扫描 · 首单免费</view>
+</view>
+<view class="home-hero">
+  <button class="scan-cta" bindtap="goUpload">上传合同 · 开始扫描</button>
+</view>
+<view class="legal-cred" bindtap="goLegal">
+  <text class="icon">📚</text>
+  <text>已比对 <text class="num">48</text> 部全国租房法规</text>
+  · 含民法典 · 房地产管理法
+  <text class="arrow">›</text>
+</view>
+<view class="feature-grid">
+  <view class="feature-card">
+    <text class="icon">📚</text>
+    <text class="label">法律库比对</text>
+    <text class="desc">覆盖全国主要城市\n租赁法规与判例</text>
+  </view>
+  <view class="feature-card">
+    <text class="icon">⚠️</text>
+    <text class="label">风险定位</text>
+    <text class="desc">逐条标注隐患条款\n并提示修改方向</text>
+  </view>
+  <view class="feature-card">
+    <text class="icon">📋</text>
+    <text class="label">免费报告</text>
+    <text class="desc">基础版报告永久免费\n实时出结果</text>
+  </view>
+</view>
+<view class="history-row empty">
+  <text class="icon">📂</text>
+  <text>还没有扫描记录，去上传你的第一份合同吧</text>
+</view>
+<view class="trust-bar">
+  <text class="num">{{scanCount}}</text>
+  <text>位租客已使用</text>
+  · <text class="sub">今日 +127</text>
+</view>

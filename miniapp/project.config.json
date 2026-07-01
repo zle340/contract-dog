@@ -1,0 +1,12 @@
+{
+  "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "minified": true
+  },
+  "appid": "请替换为你的小程序AppID",
+  "projectname": "contract-dog",
+  "libVersion": "3.3.0"
+}

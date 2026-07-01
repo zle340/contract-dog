@@ -1,0 +1,29 @@
+.upload-logo { text-align: center; padding: 44rpx 0 40rpx; }
+.upload-logo .icon-wrap {
+  width: 120rpx; height: 120rpx; background: var(--accent-subtle);
+  border-radius: 32rpx; display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20rpx; font-size: 56rpx;
+}
+.upload-logo .logo-title { font-size: 44rpx; font-weight: 700; color: var(--fg); }
+.upload-box {
+  background: var(--surface); border: 2rpx dashed var(--border);
+  border-radius: var(--radius-lg); padding: 72rpx 40rpx; text-align: center;
+  margin-bottom: 36rpx;
+}
+.upload-box.selected { border-style: solid; border-color: var(--accent); padding: 36rpx 32rpx; }
+.upload-tap .icon { font-size: 68rpx; display: block; margin-bottom: 20rpx; }
+.upload-tap .label { font-size: 32rpx; font-weight: 600; color: var(--fg); display: block; margin-bottom: 8rpx; }
+.upload-tap .hint { font-size: 24rpx; color: var(--muted); display: block; }
+.file-card { display: flex; align-items: center; gap: 24rpx; }
+.file-card .file-icon { font-size: 52rpx; }
+.file-card .file-info { flex: 1; text-align: left; }
+.file-card .file-info .file-name { font-size: 28rpx; font-weight: 500; color: var(--fg); word-break: break-all; }
+.file-card .file-info .file-size { font-size: 24rpx; color: var(--muted); margin-top: 4rpx; }
+.file-card .file-action { font-size: 28rpx; color: var(--accent); padding: 12rpx 24rpx; }
+.scan-actions { margin-top: 16rpx; }
+.scan-btn {
+  width: 100%; height: 104rpx; background: var(--accent); border: 0;
+  border-radius: var(--radius); color: var(--surface); font-size: 34rpx; font-weight: 600;
+}
+.scan-btn.disabled { background: var(--border); color: var(--muted); }
+.privacy-note { font-size: 24rpx; color: var(--muted); text-align: center; margin-top: 24rpx; line-height: 1.6; }

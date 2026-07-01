@@ -1,0 +1,27 @@
+<view class="upload-logo">
+  <view class="icon-wrap">🐕</view>
+  <view class="logo-title">合同狗</view>
+</view>
+<view class="upload-box" wx:if="{{!file}}">
+  <view class="upload-tap" bindtap="chooseFile">
+    <text class="icon">📄</text>
+    <text class="label">点击选择合同文件</text>
+    <text class="hint">支持 PDF · Word 格式，不超过 10MB</text>
+  </view>
+</view>
+<view class="upload-box selected" wx:else>
+  <view class="file-card">
+    <view class="file-icon">📑</view>
+    <view class="file-info">
+      <view class="file-name">{{file.name}}</view>
+      <view class="file-size">文件大小 {{(file.size / 1024).toFixed(0)}} KB</view>
+    </view>
+    <view class="file-action" bindtap="chooseFile">更换</view>
+  </view>
+</view>
+<view class="scan-actions">
+  <button class="scan-btn {{file ? '' : 'disabled'}}" bindtap="startScan" disabled="{{!file || uploading}}">
+    {{uploading ? '上传中...' : '开始扫描合同风险'}}
+  </button>
+  <view class="privacy-note">上传的文件仅用于本次扫描，处理完成后即刻删除</view>
+</view>

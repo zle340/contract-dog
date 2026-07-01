@@ -1,0 +1,9 @@
+<view class="fail-page">
+  <view class="fail-content">
+    <view class="fail-icon">!</view>
+    <text class="fail-title">分析失败</text>
+    <text class="fail-reason">{{reason}}</text>
+    <button class="btn-retry" bindtap="retry">重新上传</button>
+    <text class="link-home" bindtap="goHome">返回首页</text>
+  </view>
+</view>

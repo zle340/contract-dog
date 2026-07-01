@@ -1,0 +1,20 @@
+<view class="scanning-page">
+  <view class="scan-anim">
+    <view class="ring {{error ? 'ring--error' : ''}}">
+      <view class="ring-inner">
+        <text class="percent" wx:if="{{!error}}">{{progress}}%</text>
+        <text class="percent error-icon" wx:else>✕</text>
+      </view>
+    </view>
+    <text class="status">{{statusText}}</text>
+    <!-- progress bar -->
+    <view class="progress-bar">
+      <view class="fill {{error ? 'fill--error' : ''}}" style="width: {{progress}}%;"></view>
+    </view>
+  </view>
+  <view class="scan-tips">
+    <view class="tip">🔒 文件加密传输</view>
+    <view class="tip">🗑️ 处理后即刻删除</view>
+    <view class="tip">📋 基于 48 部法规</view>
+  </view>
+</view>

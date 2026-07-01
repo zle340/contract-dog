@@ -1,0 +1,30 @@
+<view class="page-header">
+  <view class="back" bindtap="goBack">←</view>
+  <text class="title">法律库</text>
+  <view class="side"></view>
+</view>
+<view class="legal-page">
+  <view class="intro">合同狗的每份扫描报告均基于以下法律法规进行比对分析，覆盖全国及主要城市最新租赁政策。</view>
+  <view class="stat-row">
+    <view class="stat-box"><text class="num">48</text><text class="lbl">部法律法规</text></view>
+    <view class="stat-box"><text class="num">32</text><text class="lbl">覆盖城市</text></view>
+    <view class="stat-box"><text class="num">600+</text><text class="lbl">可识别条款</text></view>
+  </view>
+  <view class="cat-title">📜 国家法律法规</view>
+  <view wx:for="{{laws}}" wx:key="name" class="law-item">
+    <view class="dot"></view>
+    <view class="col">
+      <view class="name">{{item.name}}</view>
+      <view class="detail">{{item.detail}}</view>
+    </view>
+  </view>
+  <view class="cat-title cat-title--city">🏙️ 地方性法规（部分）</view>
+  <view wx:for="{{cityLaws}}" wx:key="name" class="law-item">
+    <view class="dot"></view>
+    <view class="col">
+      <view class="name">{{item.name}}</view>
+      <view class="detail">{{item.detail}}</view>
+    </view>
+  </view>
+  <view class="footer-note">法规库每季度更新 · 以最新施行版本为准</view>
+</view>

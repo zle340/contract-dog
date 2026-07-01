@@ -1,0 +1,27 @@
+page {
+  --bg: oklch(96% 0.005 85);
+  --surface: oklch(100% 0 0);
+  --fg: oklch(18% 0.012 50);
+  --fg-secondary: oklch(40% 0.01 50);
+  --muted: oklch(48% 0.008 50);
+  --border: oklch(88% 0.005 80);
+  --border-light: oklch(92% 0.004 80);
+  --accent: oklch(62% 0.15 40);
+  --accent-active: oklch(54% 0.16 38);
+  --accent-subtle: oklch(91% 0.04 40);
+  --risk-low: oklch(54% 0.10 145);
+  --risk-low-bg: oklch(93% 0.03 145);
+  --risk-med: oklch(60% 0.14 82);
+  --risk-med-bg: oklch(93% 0.045 82);
+  --risk-high: oklch(48% 0.14 28);
+  --risk-high-bg: oklch(91% 0.035 28);
+  --risk-note: oklch(50% 0.10 240);
+  --risk-note-bg: oklch(93% 0.03 240);
+  --radius: 13px;
+  --radius-sm: 9px;
+  --radius-lg: 20px;
+  background-color: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', system-ui, sans-serif;
+  color: var(--fg);
+  font-size: 14px;
+}

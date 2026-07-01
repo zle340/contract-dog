@@ -1,0 +1,9 @@
+<view class="auth-wrap">
+  <view class="icon-wrap">🐕</view>
+  <view class="title">合同狗</view>
+  <view class="sub">微信授权后即可使用\n不会获取你的个人隐私信息</view>
+  <button class="auth-btn" bindtap="handleAuth">
+    <text class="btn-icon">💬</text> 微信授权登录
+  </button>
+  <view class="auth-skip" bindtap="handleSkip">暂不授权，先看看</view>
+</view>

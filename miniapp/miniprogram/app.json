@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/auth/auth",
+    "pages/home/home",
+    "pages/upload/upload",
+    "pages/scanning/scanning",
+    "pages/report/report",
+    "pages/fail/fail",
+    "pages/legal/legal"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#f7f5f0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "unlock-report",
+  "version": "1.0.0",
+  "description": "合同狗 - 付费解锁云函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}
