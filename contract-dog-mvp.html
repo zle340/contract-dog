@@ -498,6 +498,81 @@ html, body {
 .share-card .actions button.primary:hover { background: var(--accent-active); }
 .share-card .actions button.primary:active { background: var(--accent-active); }
 .share-card .copy-success { text-align: center; font-size: 12px; color: var(--risk-low); padding: 6px 0; display: none; }
+
+/* ===== Image Upload + OCR ===== */
+.upload-divider {
+  display: flex; align-items: center; gap: 16rpx; margin: 32rpx 0 24rpx;
+  color: var(--muted); font-size: 24rpx;
+}
+.upload-divider::before, .upload-divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border-light);
+}
+.upload-img-zone {
+  border: 2px dashed var(--border); border-radius: var(--radius);
+  padding: 40rpx; text-align: center; cursor: pointer;
+  transition: all 0.2s; background: var(--bg);
+}
+.upload-img-zone:hover { border-color: var(--accent); background: var(--accent-subtle); }
+.img-upload-icon { font-size: 48rpx; margin-bottom: 12rpx; }
+.img-upload-text { font-size: 28rpx; font-weight: 500; color: var(--fg); margin-bottom: 8rpx; }
+.img-upload-hint { font-size: 22rpx; color: var(--muted); }
+.ocr-progress { margin-top: 24rpx; text-align: center; }
+.ocr-progress-bar {
+  height: 8rpx; background: var(--border-light); border-radius: 4rpx;
+  overflow: hidden; margin-bottom: 12rpx;
+}
+.ocr-progress-fill {
+  height: 100%; background: var(--accent); border-radius: 4rpx;
+  width: 0%; transition: width 0.3s;
+}
+.ocr-progress-text { font-size: 24rpx; color: var(--fg-secondary); }
+
+/* ===== Annotate ===== */
+.btn-annotate {
+  width: 100%; padding: 24rpx; margin-top: 16rpx;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius); font-size: 28rpx; color: var(--accent);
+  font-weight: 500; cursor: pointer; transition: all 0.2s;
+}
+.btn-annotate:hover { background: var(--accent-subtle); border-color: var(--accent); }
+.annotate-header {
+  display: flex; align-items: center; gap: 16rpx;
+  padding: 24rpx 0; margin-bottom: 20rpx;
+}
+.annotate-title { font-size: 32rpx; font-weight: 600; color: var(--fg); }
+.annotate-summary {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 24rpx; margin-bottom: 24rpx; border: 1px solid var(--border-light);
+}
+.as-score { font-size: 28rpx; font-weight: 700; color: var(--fg); margin-bottom: 12rpx; }
+.as-stats { display: flex; gap: 12rpx; flex-wrap: wrap; }
+.as-tag { font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 20rpx; font-weight: 500; }
+.as-high { background: #FFEBEE; color: #C62828; }
+.as-med { background: #FFF3E0; color: #E65100; }
+.as-low { background: #FFF8E1; color: #F9A825; }
+.as-note { background: #F5F5F5; color: #757575; }
+.annotate-body {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 32rpx; border: 1px solid var(--border-light);
+  line-height: 1.8; font-size: 26rpx; color: var(--fg);
+  white-space: pre-wrap; word-break: break-all;
+}
+.annotate-empty { text-align: center; color: var(--muted); padding: 80rpx 0; }
+mark.hl { padding: 2rpx 4rpx; border-radius: 4rpx; cursor: pointer; position: relative; transition: all 0.15s; }
+mark.hl:hover { filter: brightness(0.95); }
+.hl-high { background: #FFCDD2; border-bottom: 2px solid #C62828; }
+.hl-med { background: #FFE0B2; border-bottom: 2px solid #E65100; }
+.hl-low { background: #FFF9C4; border-bottom: 2px solid #F9A825; }
+.hl-note { background: #EEEEEE; border-bottom: 2px solid #9E9E9E; }
+.hl-tag {
+  display: inline-block; font-size: 16rpx; padding: 0 8rpx; border-radius: 6rpx;
+  margin-left: 6rpx; vertical-align: middle; font-weight: 600; line-height: 1.6;
+  color: #fff; pointer-events: none;
+}
+.hl-tag-high { background: #C62828; }
+.hl-tag-med { background: #E65100; }
+.hl-tag-low { background: #F9A825; color: #333; }
+.hl-tag-note { background: #9E9E9E; }
 </style>
 </head>
 <body>
@@ -594,6 +669,18 @@ html, body {
         <div class="tags"><span class="tag">.pdf</span><span class="tag">.txt</span></div>
       </div>
 
+      <div class="upload-divider"><span>或者</span></div>
+      <div class="upload-img-zone" id="imgUploadZone">
+        <div class="img-upload-icon">📷</div>
+        <div class="img-upload-text">拍照或选择合同照片</div>
+        <div class="img-upload-hint">支持 JPG / PNG，自动识别文字</div>
+      </div>
+      <input type="file" id="imgInput" accept="image/*" style="display:none">
+      <div class="ocr-progress" id="ocrProgress" style="display:none">
+        <div class="ocr-progress-bar"><div class="ocr-progress-fill" id="ocrFill"></div></div>
+        <div class="ocr-progress-text" id="ocrText">正在识别图片文字...</div>
+      </div>
+
       <div class="file-options">
         <button class="file-btn" onclick="document.getElementById('file-input').click()">
           <span class="icon">📂</span><span class="label">从本地选择</span><span class="sub">选择 PDF / TXT 文件</span>
@@ -688,13 +775,25 @@ html, body {
         <span class="arrow">›</span>
       </div>
 
+      <button class="btn-annotate" onclick="go('annotate')">查看原文批注</button>
+
       <div class="report-disclaimer">
         本报告由 AI 基于全国法规库自动生成，仅供参考。<br>
         不构成法律意见。重大决策请咨询专业律师。
       </div>
     </div>
 
-    <!-- ====== 6. Fail ====== -->
+    <!-- ====== 6. Annotate ====== -->
+    <div class="screen" id="s-annotate">
+      <div class="annotate-header">
+        <button class="btn-back" onclick="go('report')" style="width:auto;height:38px;padding:0 16px;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--fg);border-radius:50%;">← 返回报告</button>
+        <div class="annotate-title">原文批注</div>
+      </div>
+      <div class="annotate-summary" id="annotateSummary"></div>
+      <div class="annotate-body" id="annotateBody"></div>
+    </div>
+
+    <!-- ====== 7. Fail ====== -->
     <div class="screen" id="s-fail">
       <div class="page-header">
         <button class="back" onclick="go('home')">←</button>
@@ -709,7 +808,7 @@ html, body {
       </div>
     </div>
 
-    <!-- ====== 7. Legal ====== -->
+    <!-- ====== 8. Legal ====== -->
     <div class="screen" id="s-legal">
       <div class="page-header">
         <button class="back" onclick="go('home')">←</button>
@@ -794,6 +893,7 @@ function go(id) {
   setTimeout(() => target.classList.remove('active-enter'), 500);
 
   if (id === 'report') renderReport();
+  if (id === 'annotate') renderAnnotate();
 }
 
 function goBack() {
@@ -1286,7 +1386,7 @@ function renderReport() {
         </div>` : '';
       const origText = it.orig || '';
       const origHtml = origText ? `<button class="toggle" onclick="tog(this)">📖 查看原文</button><div class="orig">${origText}</div>` : '';
-      return `<div class="risk-card ${lvClass}">
+      return `<div class="risk-card ${lvClass}" data-dim="${it.dimension}">
         <div class="inner">
           <div class="title">${i+1}. ${it.name}<span class="dot ${lvClass}"></span><span style="font-size:11px;font-weight:400;color:var(--muted);margin-right:auto;">${lvLabel[it.level]}</span><span class="source-tag ${lvClass==='note'?'note':''}">${it.lawRef}</span></div>
           <div class="desc">${it.desc}</div>
@@ -1305,6 +1405,105 @@ function renderReport() {
   } else {
     resetPaywall();
   }
+}
+
+function renderAnnotate() {
+  const body = document.getElementById('annotateBody');
+  const summary = document.getElementById('annotateSummary');
+  const text = appState.contractText || '';
+  const items = appState.riskItems || [];
+  const score = appState.score != null ? appState.score : 100;
+  const summaryStats = appState.summary || { high: 0, med: 0, low: 0, note: 0 };
+
+  let riskLabel;
+  if (score >= 80) riskLabel = '低风险';
+  else if (score >= 60) riskLabel = '中风险';
+  else riskLabel = '高风险';
+
+  summary.innerHTML = `
+    <div class="as-score">${score} 分 · ${riskLabel}</div>
+    <div class="as-stats">
+      <span class="as-tag as-high">高风险 ${summaryStats.high}</span>
+      <span class="as-tag as-med">中风险 ${summaryStats.med}</span>
+      <span class="as-tag as-low">低风险 ${summaryStats.low}</span>
+      <span class="as-tag as-note">注意 ${summaryStats.note}</span>
+    </div>
+  `;
+
+  if (!text) {
+    body.innerHTML = '<div class="annotate-empty">暂无合同文本</div>';
+    return;
+  }
+
+  const highlights = [];
+  items.forEach((item, idx) => {
+    if (!item.orig) return;
+    let pos = text.indexOf(item.orig);
+    if (pos === -1) {
+      const shortExcerpt = item.orig.substring(0, Math.min(15, item.orig.length));
+      pos = text.indexOf(shortExcerpt);
+      if (pos === -1) return;
+    }
+    const endPos = Math.min(pos + item.orig.length + 20, text.length);
+    highlights.push({
+      start: pos,
+      end: endPos,
+      level: item.level,
+      dimension: item.dimension,
+      desc: item.desc,
+      idx
+    });
+  });
+
+  highlights.sort((a, b) => a.start - b.start);
+
+  let lastEnd = 0;
+  let html = '';
+  highlights.forEach(h => {
+    if (h.start > lastEnd) {
+      html += escapeHtml(text.substring(lastEnd, h.start));
+    }
+    const highlightedText = text.substring(h.start, h.end);
+    html += `<mark class="hl hl-${h.level}" title="${escapeAttr(h.desc)}" data-dim="${h.dimension}">
+      ${escapeHtml(highlightedText)}
+      <span class="hl-tag hl-tag-${h.level}">${levelLabel(h.level)}</span>
+    </mark>`;
+    lastEnd = h.end;
+  });
+  if (lastEnd < text.length) {
+    html += escapeHtml(text.substring(lastEnd));
+  }
+
+  html = html.replace(/\n/g, '<br>');
+  body.innerHTML = html;
+
+  body.querySelectorAll('mark.hl').forEach(mark => {
+    mark.addEventListener('click', () => {
+      go('report');
+      const dim = mark.dataset.dim;
+      setTimeout(() => {
+        const card = document.querySelector('.risk-card[data-dim="' + dim + '"]');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 300);
+    });
+  });
+}
+
+function levelLabel(level) {
+  if (level === 'high') return '高';
+  if (level === 'med') return '中';
+  if (level === 'low') return '低';
+  return '注';
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function escapeAttr(str) {
+  return str.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 function resetPaywall() {
@@ -1406,7 +1605,96 @@ function copyShareLink() {
 document.addEventListener('DOMContentLoaded', () => {
   // Default to auth page
   document.getElementById('scan-go-btn').style.opacity = '0.5';
+
+  // Image upload bindings
+  document.getElementById('imgUploadZone').addEventListener('click', () => {
+    document.getElementById('imgInput').click();
+  });
+  document.getElementById('imgInput').addEventListener('change', handleImageUpload);
 });
+
+/* ================================================================
+   Image Upload + OCR via Tesseract.js
+   ================================================================ */
+
+let tesseractLoaded = false;
+
+function loadTesseract() {
+  return new Promise((resolve, reject) => {
+    if (tesseractLoaded) { resolve(); return; }
+    if (window.Tesseract) { tesseractLoaded = true; resolve(); return; }
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    script.onload = () => { tesseractLoaded = true; resolve(); };
+    script.onerror = () => reject(new Error('OCR 引擎加载失败'));
+    document.head.appendChild(script);
+  });
+}
+
+async function handleImageUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    alert('请上传 JPG/PNG 格式的图片');
+    return;
+  }
+
+  const progressEl = document.getElementById('ocrProgress');
+  const fillEl = document.getElementById('ocrFill');
+  const textEl = document.getElementById('ocrText');
+  progressEl.style.display = 'block';
+  document.getElementById('imgUploadZone').style.pointerEvents = 'none';
+  document.getElementById('imgUploadZone').style.opacity = '0.5';
+
+  try {
+    await loadTesseract();
+    textEl.textContent = '正在加载识别引擎...';
+    fillEl.style.width = '10%';
+
+    const { data: { text } } = await Tesseract.recognize(file, 'chi_sim+eng', {
+      logger: m => {
+        if (m.status === 'recognizing text') {
+          fillEl.style.width = Math.min(20 + m.progress * 70, 90) + '%';
+          textEl.textContent = '正在识别图片文字... ' + Math.round(m.progress * 100) + '%';
+        }
+      }
+    });
+
+    fillEl.style.width = '100%';
+    textEl.textContent = '识别完成！';
+
+    const cleanText = text.trim();
+    if (cleanText.length < 50) {
+      alert('识别文字过少，请确保图片清晰且包含合同文字');
+      progressEl.style.display = 'none';
+      document.getElementById('imgUploadZone').style.pointerEvents = '';
+      document.getElementById('imgUploadZone').style.opacity = '1';
+      return;
+    }
+
+    try { localStorage.setItem('contractText', cleanText); } catch(e) {}
+    window.contractText = cleanText;
+    appState.contractText = cleanText;
+    appState.contractFileName = file.name;
+
+    // Update UI
+    document.getElementById('upload-icon').textContent = '✅';
+    document.getElementById('upload-title').innerHTML = '文件已就绪<span class="en">Ready</span>';
+    document.getElementById('upload-sub').textContent = '点击下方按钮开始扫描';
+    document.getElementById('file-name-display').textContent = file.name;
+    document.getElementById('file-name-display').style.display = 'block';
+    document.getElementById('upload-area').classList.add('selected');
+    document.getElementById('scan-go-btn').disabled = false;
+    document.getElementById('scan-go-btn').style.opacity = '1';
+
+    setTimeout(() => go('scan'), 600);
+  } catch(err) {
+    alert('OCR 识别失败：' + err.message);
+    progressEl.style.display = 'none';
+    document.getElementById('imgUploadZone').style.pointerEvents = '';
+    document.getElementById('imgUploadZone').style.opacity = '1';
+  }
+}
 </script>
 </body>
 </html>
